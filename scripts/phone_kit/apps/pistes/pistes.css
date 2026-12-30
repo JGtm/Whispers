@@ -1,0 +1,192 @@
+/* Page de 345 x 603 px. Le style de base de phone-kit est charge avant celui-ci. */
+/* Les couleurs du theme Whispers et des bulles classiques. Les autres sont dans themes.css. */
+:root {
+  --fond: #100d17;
+  --carte: #1d1828;
+  --trait: #2c2539;
+  --texte: #f5f2fa;
+  --doux: #a59cb8;
+  --zone: #a970ff;
+  --jason: #2f7de1;
+  --lucia: #d9437f;
+  --vise: #33254d;
+  --coupe: #453b58;
+  --clair: #c8a6ff;
+  --melange: white;
+  --vif: 75% 74%;
+  --nom-jason: #7db4ff;
+  --nom-lucia: #ff8fba;
+  --rail: #3d3352;
+  --violet: #a970ff;
+  --prune: #d873b4;
+  --cuivre: #e09a5b;
+}
+html, body { background: var(--fond); color: var(--texte); height: auto; min-height: 100%; }
+html { scroll-padding-top: 64px; } /* en remontant, la ligne visee s'arrete sous l'entete, pas derriere */
+body { padding-top: 64px; }
+.pk-focus { outline: none; }
+
+header {
+  position: fixed; inset: 0 0 auto 0; z-index: 2; height: 64px; padding: 0 14px;
+  display: flex; align-items: center; gap: 10px;
+  background: var(--fond); border-bottom: 1px solid var(--trait);
+}
+header h1 { flex: 1; min-width: 0; margin: 0; font-size: 26px; }
+header .noms { flex: 1; min-width: 0; }
+header .noms b { display: block; font-size: 17px; line-height: 21px; }
+header .noms > span { display: block; font-size: 13px; color: var(--doux); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rond {
+  flex: none; width: 40px; height: 40px; padding: 0; border-radius: 50%; background: var(--carte);
+  display: grid; place-items: center;
+}
+.rond svg { width: 20px; height: 20px; }
+.rond.pk-focus { box-shadow: inset 0 0 0 2px var(--zone); color: var(--zone); }
+
+.portrait { flex: none; width: 48px; height: 48px; border-radius: 50%; object-fit: cover; background: var(--carte); }
+.portrait.petit { width: 28px; height: 28px; align-self: flex-end; }
+header .portrait { width: 40px; height: 40px; }
+.portrait.initiale { display: grid; place-items: center; color: #fff; font-size: 22px; font-weight: 600; }
+.portrait.petit.initiale { font-size: 14px; }
+.initiale.jason { background: var(--jason); }
+.initiale.lucia { background: var(--lucia); }
+
+/* Liste */
+.ligne {
+  display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 14px;
+  background: none; border-radius: 0; border-bottom: 1px solid var(--trait);
+}
+.ligne.pk-focus { background: var(--vise); box-shadow: inset 4px 0 var(--zone); }
+.ligne .milieu { flex: 1; min-width: 0; }
+.ligne .haut { display: flex; align-items: baseline; gap: 8px; }
+.ligne b { flex: 1; font-size: 16px; }
+.ligne time { font-size: 13px; color: var(--doux); }
+.ligne .type { font-size: 13px; color: var(--teinte); }
+.ligne .extrait {
+  font-size: 14px; line-height: 19px; color: var(--doux);
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.ligne .muet { font-style: italic; }
+.ligne.non-lu .extrait { color: var(--texte); }
+.ligne .pastille {
+  flex: none; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 11px;
+  background: #e5344b; color: #fff; font: 700 13px/22px var(--pk-font); text-align: center;
+}
+.vide { padding: 90px 34px; text-align: center; color: var(--doux); font-size: 16px; }
+
+/* Les zones ouvertes d'un contact, a droite de son nom. Les couleurs sont celles de la carte, quel que soit le theme. */
+.symboles { display: inline-flex; gap: 4px; margin-left: 7px; vertical-align: middle; }
+.symbole {
+  display: grid; place-items: center; width: 24px; height: 24px; margin: -4px 0; border-radius: 50%;
+  background: #8f68c4; box-shadow: inset 0 0 0 1.5px #ffffff59;
+}
+.symbole.prune { background: #5a3a69; }
+.symbole.cuivre { background: #8f5a42; }
+.symbole.blanc { background: #b9b6c0; }
+.symbole svg, .symbole img { width: 17px; height: 17px; overflow: visible; }
+.symbole svg * { fill: #fff; stroke: #000; stroke-width: 6; stroke-linejoin: round; stroke-linecap: round; paint-order: stroke; }
+.symbole svg .t { fill: none; stroke-width: 4; }
+.symbole svg .n { fill: #000; stroke: none; }
+
+/* Conversation */
+.fil { padding: 14px 12px 16px; display: flex; flex-direction: column; gap: 3px; }
+.message { display: flex; gap: 8px; margin-top: 9px; }
+.message > div { max-width: 252px; }
+.message .qui { font-size: 13px; font-weight: 600; color: var(--teinte); margin: 0 12px 2px; }
+.message .qui time { font-weight: 400; color: var(--doux); margin-left: 6px; }
+.bulle {
+  width: fit-content; padding: 9px 13px; border-radius: 18px 18px 18px 5px; background: var(--carte);
+  font-size: 15px; line-height: 20px; overflow-wrap: anywhere;
+}
+.bulle + .bulle { margin-top: 3px; }
+.ecrit .bulle { color: var(--doux); letter-spacing: 2px; }
+.moi { flex-direction: row-reverse; }
+.moi .qui { text-align: right; }
+.moi .bulle { margin-left: auto; border-radius: 18px 18px 5px 18px; }
+.message.jason .bulle { background: var(--jason); color: #fff; }
+.message.lucia .bulle { background: var(--lucia); color: #fff; }
+.jason { --teinte: var(--nom-jason, color-mix(in oklab, var(--jason) 55%, var(--melange))); }
+.lucia { --teinte: var(--nom-lucia, color-mix(in oklab, var(--lucia) 55%, var(--melange))); }
+
+/* Zone de recherche d'une piste, a mettre sur le GPS */
+.zone {
+  display: flex; align-items: center; gap: 9px; width: 100%; margin-top: 4px; padding: 7px 12px; text-align: left;
+  background: none; border: 2px solid var(--trait); border-radius: 14px; color: var(--texte);
+}
+.zone svg { flex: none; width: 22px; height: 22px; color: var(--zone); }
+.zone span { min-width: 0; }
+.zone b { display: block; font-size: 14px; line-height: 18px; }
+.zone small { display: block; font-size: 13px; line-height: 17px; color: var(--doux); }
+.zone.suivie { border-color: var(--zone); }
+.zone.pk-focus { background: var(--vise); border-color: var(--zone); box-shadow: inset 4px 0 var(--zone); }
+.zone.pk-focus small { color: var(--texte); }
+.fil .pastille {
+  width: fit-content; max-width: 280px; margin: 16px auto 0; padding: 6px 14px; border-radius: 999px;
+  background: var(--carte); color: var(--doux); font-size: 13px; font-weight: 400; line-height: 17px; text-align: center;
+}
+
+/* Reponses deja ecrites, encore a envoyer : toutes pareilles, seul l'avion montre celle qu'on vise */
+.reponse {
+  display: flex; align-items: center; justify-content: flex-end; gap: 6px; width: 100%;
+  padding: 0; margin-top: 6px; border-radius: 0; background: none; text-align: left;
+}
+.message + .reponse { margin-top: 16px; }
+.reponse .bulle { max-width: 246px; border-radius: 18px; background: var(--ton); color: #fff; }
+.reponse svg { flex: none; width: 26px; height: 26px; color: var(--ton); visibility: hidden; }
+.reponse.pk-focus svg { visibility: visible; }
+.reponse.jason { --ton: var(--jason); }
+.reponse.lucia { --ton: var(--lucia); }
+
+/* Reglages et carnet */
+.bloc { margin: 14px 12px; border-radius: 14px; background: var(--carte); overflow: hidden; }
+.bloc > * + * { border-top: 1px solid var(--trait); }
+.titre { margin: 18px 26px -6px; font-size: 13px; font-weight: 600; color: var(--doux); }
+.rangee { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 8px 14px; font-size: 15px; line-height: 19px; }
+.rangee > span:first-of-type { flex: 1; min-width: 0; }
+.rangee small { display: block; font-size: 13px; color: var(--doux); }
+.rangee:has(.pk-focus) { background: var(--vise); box-shadow: inset 4px 0 var(--zone); }
+.rangee.pk-focus { background: var(--vise); box-shadow: inset 4px 0 var(--zone); }
+.rangee select, .rangee input { scroll-margin-block: 24px; } /* eux seuls ont le focus : la page doit montrer toute leur ligne */
+.rangee select {
+  appearance: none; border: 0; background: none; padding: 0; outline: none; text-align: right; text-align-last: right;
+  font-size: 15px; color: var(--teinte, var(--clair));
+}
+.rangee:has(select.pk-focus)::after { content: "‹ ›"; color: var(--doux); }
+.rangee input {
+  appearance: none; flex: none; width: 44px; height: 26px; margin: 0; border-radius: 13px; background: var(--coupe);
+  position: relative; outline: none;
+}
+.rangee input::after {
+  content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff;
+}
+.rangee input:checked { background: var(--zone); }
+.rangee input:checked::after { left: 21px; }
+.apercu {
+  display: grid; gap: 7px; padding: 12px 10px 13px;
+  background: var(--fond); border: solid var(--carte); border-width: 0 6px 6px; border-radius: 0 0 14px 14px;
+}
+.apercu .message { margin: 0; }
+.apercu .bulle { margin-top: 0; padding: 7px 12px; }
+.credit { padding: 14px; font-size: 14px; line-height: 20px; }
+.credit strong { display: block; font-size: 17px; margin-bottom: 4px; }
+.credit p { margin: 0 0 8px; }
+.credit p:last-child { margin: 0; color: var(--doux); font-size: 13px; line-height: 18px; }
+.credit.pk-focus { background: var(--vise); box-shadow: inset 4px 0 var(--zone); }
+
+/* Carnet */
+.resume { display: flex; align-items: center; gap: 12px; padding: 14px 16px 0; }
+.resume b { display: block; font-size: 18px; line-height: 23px; }
+.resume small, .titre small { display: block; font-size: 13px; line-height: 17px; font-weight: 400; color: var(--doux); }
+button.rangee { width: 100%; background: none; border-radius: 0; text-align: left; font-weight: 400; }
+button.rangee .portrait { width: 38px; height: 38px; }
+button.rangee > span:first-of-type > small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rangee.suivie small, .rangee.suivie svg { color: var(--clair); }
+.loin { flex: none; text-align: right; }
+.loin b { font-size: 15px; }
+.loin svg { width: 15px; height: 15px; margin-right: 4px; vertical-align: -2px; }
+.compte { display: flex; gap: 8px; }
+.compte span { flex: 1; }
+.barre { display: block; height: 5px; margin-top: 6px; border-radius: 3px; background: var(--rail); overflow: hidden; }
+.barre i { display: block; height: 100%; border-radius: 3px; background: var(--violet); }
+.barre.prune i { background: var(--prune); }
+.barre.cuivre i { background: var(--cuivre); }
+.autres { padding: 0 20px 18px; text-align: center; font-size: 13px; color: var(--doux); }

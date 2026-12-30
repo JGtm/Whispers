@@ -1,0 +1,39 @@
+/* Un theme change les couleurs de pistes.css, un jeu de bulles celles de Jason et de Lucia. donnees/themes.py controle
+   qu'ils se lisent. Les zones de la carte ne changent pas, et les barres du carnet gardent leur teinte : elles disent le genre de piste. */
+:root[data-theme="ocean"] {
+  --fond: #07141c; --carte: #10252f; --trait: #1f3b48; --texte: #eef7fb; --doux: #93b0bd; --zone: #2bb8c9;
+  --vise: #154250; --coupe: #31515f; --clair: #7fe0ec; --vif: 65% 79%; --rail: #264450;
+}
+:root[data-theme="crepuscule"] {
+  --fond: #190d11; --carte: #2b171d; --trait: #43262d; --texte: #fcf1ee; --doux: #c4a3a6; --zone: #ff7a59;
+  --vise: #55282a; --coupe: #63414a; --clair: #ffb39c; --vif: 75% 78%; --rail: #4c2d35;
+}
+:root[data-theme="everglades"] {
+  --fond: #0a130c; --carte: #15241a; --trait: #263b2c; --texte: #f0f7f0; --doux: #9cb5a2; --zone: #55bd66;
+  --vise: #1e452a; --coupe: #3a5342; --clair: #a0e3a9; --vif: 55% 78%; --rail: #2c4233;
+}
+:root[data-theme="neon"] {
+  --fond: #0a0920; --carte: #17163a; --trait: #2b2a60; --texte: #f4f2ff; --doux: #a7a6d6; --zone: #ff3ea5;
+  --vise: #4a1a56; --coupe: #42417a; --clair: #ff9ad0; --vif: 85% 76%; --rail: #333164;
+}
+:root[data-theme="noir"] {
+  --fond: #000000; --carte: #19191b; --trait: #2d2d30; --texte: #f4f4f5; --doux: #a2a2a9; --zone: #8fa3bd;
+  --vise: #30353d; --coupe: #48484e; --clair: #c3d0e0; --vif: 30% 76%; --rail: #37373c;
+}
+:root[data-theme="clair"] {
+  color-scheme: light; --fond: #f3f1f7; --carte: #ffffff; --trait: #dcd6e6; --texte: #1c1726; --doux: #625975;
+  --zone: #7b3fe0; --vise: #ebe2fd; --coupe: #b5abc6; --clair: #6a2fcf; --melange: black; --vif: 80% 23%;
+  --rail: #e6e0ef; --violet: #7b3fe0; --prune: #b23f8c; --cuivre: #a8581a;
+}
+
+/* Sans couleur a eux, les noms prennent celle de leur bulle, voir pistes.css. */
+:root[data-theme="clair"], :root[data-bulles]:not([data-bulles="classiques"]) { --nom-jason: initial; --nom-lucia: initial; }
+:root[data-bulles="sobres"] { --jason: #3d679f; --lucia: #9c4c5e; }
+:root[data-bulles="contrastees"] { --jason: #1c66c4; --lucia: #b05400; }
+:root[data-theme="whispers"][data-bulles="assorties"] { --jason: #4a5fdc; --lucia: #b03a98; }
+:root[data-theme="ocean"][data-bulles="assorties"] { --jason: #2468b4; --lucia: #b5475e; }
+:root[data-theme="crepuscule"][data-bulles="assorties"] { --jason: #a65a10; --lucia: #a3327f; }
+:root[data-theme="everglades"][data-bulles="assorties"] { --jason: #0a7c55; --lucia: #a8551c; }
+:root[data-theme="neon"][data-bulles="assorties"] { --jason: #0a7aa3; --lucia: #cc1f84; }
+:root[data-theme="noir"][data-bulles="assorties"] { --jason: #3d679f; --lucia: #9c4c5e; }
+:root[data-theme="clair"][data-bulles="assorties"] { --jason: #4b57cf; --lucia: #a93691; }

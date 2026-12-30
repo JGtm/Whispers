@@ -1,0 +1,3 @@
+-- Les 18 series de cartes a collectionner, telles que le jeu les compte (480 cartes). Releve de Leonida-Map-Tracker (MIT).
+return { 0xEB907D34, 0x3CD75889, 0x9B43798C, 0xA8F0C2A4, 0x9EC78382, 0x7022DE09, 0xC8CBCEF0, 0x407D0D25, 0x22A9E522, 0x5858C849,
+    0xD1560387, 0x9F5CB6BB, 0x625A514B, 0xACE19ADE, 0x391ABA4A, 0x37AACDEB, 0x55F2B609, 0x9A753087 }
