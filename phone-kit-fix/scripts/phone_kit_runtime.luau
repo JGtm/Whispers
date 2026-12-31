@@ -1,6 +1,4 @@
 -- phone-kit runtime (VISE Luau). MIT OR Apache-2.0.
--- MODIFIED by JGtm for Whispers, 2026-12-31: phone-kit 0.3.0 by dazacode, with fixes for the stuck phone and the washed-out colors.
--- Not an official version. See README.md next to the scripts folder.
 --
 -- Puts a tile on the iFruit home screen for each phone-kit app, and while one is open draws
 -- the web host's newest frame on the handset's own screen (a render target swapped in for the
@@ -24,7 +22,10 @@ local W, H = 690, 1206
 -- with. With 28 (plain UNORM) the page looks washed out on Tequila, as if its colours were never decoded.
 local RT_FORMAT = 29
 local MAX_TILES = 8 -- VISE's limit for added tiles
-local KEEP_FRAMES = 2 -- frames kept loaded behind the newest
+-- Test for Darner (Whispers issue 1): 6 instead of 2. A new picture can take the memory of one just freed, and the
+-- renderer may then go on showing the old one, so pictures are freed as late as possible. The host writes 8 files in
+-- turn (f0.jpg to f7.jpg) and VISE won't load a file it still holds, so 6 behind the newest is the most.
+local KEEP_FRAMES = 6 -- frames kept loaded behind the newest
 local WARM_DRAWS = 3 -- draws into a new render target before it goes on the handset
 local CALL_TIMEOUT = 5
 -- The game draws a frame or two behind scripts: after the phone has its own screen back, ours and
@@ -162,7 +163,7 @@ local closing = false
 local closing_at = 0
 local block_until = 0
 local release_until = 0
-local frames = {} -- loaded frames, oldest first: {key, name, seq}
+local frames = {} -- loaded frames, oldest first: {key, name, seq, path}
 local unreleased = {} -- picture keys VISE refused to release yet
 local newest_seq = 0
 
@@ -193,6 +194,9 @@ local function on_frame(path: string, seq: number)
 	if not open_app or seq <= newest_seq then return end
 	newest_seq = seq
 	local name = "pk_frame_" .. seq
+	for i = #frames, 1, -1 do -- the same file from an earlier turn, if a frame was missed
+		if frames[i].path == path then release(table.remove(frames, i).key) end
+	end
 	local ok, key, why = pcall(vise.gameui.picture_load, path, name)
 	if not ok or type(key) ~= "string" then
 		log("frame " .. seq .. " not loaded: " .. tostring(if ok then why else key))
@@ -201,7 +205,7 @@ local function on_frame(path: string, seq: number)
 	for _, f in frames do
 		if f.key == key then return end -- VISE gave back a cached picture: keep the one we have
 	end
-	table.insert(frames, { key = key, name = name, seq = seq })
+	table.insert(frames, { key = key, name = name, seq = seq, path = path })
 	while #frames > KEEP_FRAMES + 1 do
 		release(table.remove(frames, 1).key)
 	end
@@ -333,6 +337,8 @@ local function render(dt: number)
 			if type(orig) ~= "number" or orig <= 0 or orig == rt.id then error("the phone has no screen to swap") end
 			rt.original, rt.attached = orig, true
 			set_screen(e, rt.id)
+			log(string.format("test: screen swapped (ours %s, the phone's %s, format %d, %d pictures loaded)",
+				tostring(rt.id), tostring(orig), RT_FORMAT, #frames))
 		else
 			local now = screen_of(e)
 			if now == rt.id then
@@ -634,4 +640,4 @@ vise.on_unload(function(reason)
 	end
 end)
 
-log(VERSION .. " loaded")
+log(VERSION .. " loaded (Whispers test for Darner, 1)")
