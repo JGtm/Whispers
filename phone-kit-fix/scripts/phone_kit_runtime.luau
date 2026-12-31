@@ -1,5 +1,5 @@
 -- phone-kit runtime (VISE Luau). MIT OR Apache-2.0.
--- MODIFIED by JGtm for Whispers, 2026-12-30: phone-kit 0.3.0 by dazacode, with fixes for the phone getting stuck.
+-- MODIFIED by JGtm for Whispers, 2026-12-31: phone-kit 0.3.0 by dazacode, with fixes for the stuck phone and the washed-out colors.
 -- Not an official version. See README.md next to the scripts folder.
 --
 -- Puts a tile on the iFruit home screen for each phone-kit app, and while one is open draws
@@ -20,7 +20,9 @@ local phone = vise.gameui.phone
 
 local VERSION = "0.3.0"
 local W, H = 690, 1206
-local RT_FORMAT = 28 -- what Palmshift and vise-trailer allocate with
+-- Local fix: 29 (R8G8B8A8_UNORM_SRGB), the format of the phone's own screen and the one the game's scripts allocate
+-- with. With 28 (plain UNORM) the page looks washed out on Tequila, as if its colours were never decoded.
+local RT_FORMAT = 29
 local MAX_TILES = 8 -- VISE's limit for added tiles
 local KEEP_FRAMES = 2 -- frames kept loaded behind the newest
 local WARM_DRAWS = 3 -- draws into a new render target before it goes on the handset

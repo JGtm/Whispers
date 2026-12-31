@@ -63,10 +63,10 @@ The versions above are the ones the mod is tested with. On Darner, take VISE 1.2
 2. Make a copy of your saves.
 3. Get the zip from the [releases page](https://github.com/JGtm/Whispers/releases) and open it. Copy its `scripts` folder next to `tequila.exe` or `vodka.exe`, where VISE already has its own `scripts` folder.
 4. For Jason's and Lucia's photos, open `scripts/phone_kit/apps/pistes/photos`, right-click `get-photos.ps1` and choose **Run with PowerShell**. It reads the two photos from your own copy of the game. If you skip this, the app shows the letters J and L.
-5. If you have phone-kit 0.3.0, open the `phone-kit-fix` folder and copy its `scripts` folder to the same place. Replace the file when asked. It keeps the phone from getting stuck after you put it away.
+5. If you have phone-kit 0.3.0, open the `phone-kit-fix` folder and copy its `scripts` folder to the same place. Replace the file when asked. It keeps the phone from getting stuck after you put it away, and gives the app its right colors on Tequila.
 6. Start the game. The Host texts you within a minute or so, once things are calm.
 
-To update, do the same. Your progress and the two photos stay.
+To update, do the same, `phone-kit-fix` included. Your progress and the two photos stay.
 
 ## How to play
 
@@ -86,8 +86,8 @@ Nothing is written before you answer The Host, or before five minutes without an
 ## Known limits
 
 - Still being tested in the game: finds that follow the save you load, and the recognition of most kinds of finds, including Dex's and Odette's places.
-- Without the included fix, phone-kit 0.3.0 can leave the phone stuck after you put it away. This has been [reported to its author](https://github.com/dazacode/phone-kit/issues/5).
-- 0.34.1 was played on Tequila only. Earlier versions were played on VODKA, with a controller and a keyboard.
+- Without the included fix, phone-kit 0.3.0 can leave the phone stuck after you put it away. This has been [reported to its author](https://github.com/dazacode/phone-kit/issues/5). The app's colors also look washed out on Tequila; the correction has been [sent to the author](https://github.com/dazacode/phone-kit/pull/9).
+- 0.34.2 was played on Tequila only. Earlier versions were played on VODKA, with a controller and a keyboard.
 - The contacts cover a selection, not every collectible in the game.
 - Some leads mention several items in one place. The first one you find closes the lead.
 
@@ -106,6 +106,10 @@ Close the game, then delete `scripts/pistes_sms.luau`, the two `scripts/pistes_s
 This is a fan-made mod, not affiliated with Rockstar Games.
 
 ## Versions
+
+### 0.34.2
+
+- The app's colors no longer look washed out on Tequila. The correction is in the `phone-kit-fix` folder, so copy that one again too. Nothing else changes.
 
 ### 0.34.1
 

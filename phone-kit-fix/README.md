@@ -1,4 +1,4 @@
-# phone-kit 0.3.0, stuck phone fix
+# phone-kit 0.3.0, stuck phone and color fix
 
 An unofficial fix for [phone-kit](https://github.com/dazacode/phone-kit) 0.3.0 by dazacode. It changes one file, `scripts/phone_kit_runtime.luau`.
 
@@ -7,6 +7,7 @@ An unofficial fix for [phone-kit](https://github.com/dazacode/phone-kit) 0.3.0 b
 - The phone could stay stuck after you put it away, with some buttons dead ([issue 5](https://github.com/dazacode/phone-kit/issues/5)). The controls now come back within two seconds.
 - An app could open but ignore the controller when Windows lists another one first. Buttons are now read through the game too.
 - Hold B or Esc for a little over a second to close an app, even if its page stops responding.
+- Apps looked washed out on Tequila. Their screen now uses the same color format as the phone's own ([pull request 9](https://github.com/dazacode/phone-kit/pull/9)).
 
 **Install**
 

@@ -2,7 +2,7 @@
   "schema": "vise.mod_package.v1",
   "id": "whispers",
   "name": "Whispers",
-  "version": "0.34.1",
+  "version": "0.34.2",
   "author": "JGtm",
   "description": "Text message leads for collectibles and secrets, with search areas on the map.",
   "type": "luau",
