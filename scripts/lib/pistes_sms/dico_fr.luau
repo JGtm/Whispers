@@ -3248,4 +3248,7 @@ return {
 "Voici une adresse, si mes notes sont à jour.",
 "Permettez-moi de me présenter : Vicente Arroyo, correcteur de presse à la retraite. Je tiens une longue liste de lectures (avec les adresses). J'ai malheureusement signalé à ces commerces les fautes de leurs enseignes, et on ne m'y laisse plus entrer. Iriez-vous à ma place ?",
 "Permettez-moi de me présenter : Vicente Arroyo, correcteur de presse à la retraite. Je tiens une longue liste de lectures (avec les adresses). J'ai malheureusement signalé à ces commerces les fautes de leurs enseignes, et on ne m'y laisse plus entrer.\nIriez-vous à ma place ?",
+"Images des contacts",
+"Portraits illustrés",
+"Avatars",
 }

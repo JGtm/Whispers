@@ -12,7 +12,7 @@ local Rumeurs = require("pistes_sms/rumeurs")
 local M = {}
 
 -- id : "a_" puis 6 caracteres, comme les autres pistes. points : les departs possibles.
--- m : les missions du jeu dont les compteurs disent si c'est deja fait. Les autres sont des rencontres,
+-- icone : ce que le texte laisse deja deviner, rien de plus. m : les missions du jeu dont les compteurs disent si c'est deja fait. Les autres sont des rencontres,
 -- sans compteur connu. heures : { de, a }, quand il ne s'y passe rien le reste du temps ; le texte doit alors le dire. Quand les
 -- guides se contredisent, le texte donne l'heure sure, et heures la plage la plus large : elle ne sert qu'a reconnaitre. Identifiants : NotHGM/gta6-hash-database (MIT) et le catalogue de lieux de VISE.
 -- apres : la rumeur attend qu'une de ces missions de l'histoire soit finie (jeu.finie). La premiere est celle qui l'ouvre,
@@ -29,31 +29,31 @@ M.etapes = { CHAPITRE_2, PRETEURS, CHAPITRE_3, BANQUES } -- dans l'ordre de l'hi
 
 M.pistes = {
     wendell = {
-        { id = "a_wend01", m = { 0xCC35FE30 }, points = { { -2029, -5660, 2 }, { -2134, -5522, 5 }, { -2691.4, -6153.5, 5 }, { -2244.6, -5263.2, 2 }, { -2598, -3890, 2 } } },
-        { id = "a_wend02", m = { 0xD4F31CF4 }, points = {
+        { id = "a_wend01", icone = "patte", m = { 0xCC35FE30 }, points = { { -2029, -5660, 2 }, { -2134, -5522, 5 }, { -2691.4, -6153.5, 5 }, { -2244.6, -5263.2, 2 }, { -2598, -3890, 2 } } },
+        { id = "a_wend02", icone = "code", m = { 0xD4F31CF4 }, points = {
             { -2519, -4601, 0 }, { -958, -4003, 5 }, { -2022, 3911, 24 }, { -4478, 2559, 10 }, { -4085, -3023, 5 }, { -5383, 258, 5 }, { -6132, 5274, 27 },
             { -6319.7, 4085, 22 }, { 1409, 1741, 5 }, { -3152, 5948, 177 }, { -5755.3, 6628.8, 13 }, { -6788, -1042, 5 }, { -3814, -2660, 13 }, { 245, 4994, 5 },
             { -1109, 6499, 30 }, { -346, 1512, 2 }, { -3997, 2121, 5 }, { -819, -558, 2 }, { -794, 903, 2 }, { -1332, 542, 2 }, { -2974, -3056, 13 },
             { -2854, 8044, 5 }, { 178, 2912, 2 }, { -4599, 2632, 16 }, { -3867.2, 711.4, 5 },
         } },
-        { id = "a_wend03", points = { { -2527, 5451, 35 } } },
-        { id = "a_wend04", apres = CHAPITRE_2, heures = { 21, 6 }, points = {
+        { id = "a_wend03", icone = "rencontre", points = { { -2527, 5451, 35 } } },
+        { id = "a_wend04", icone = "lune", apres = CHAPITRE_2, heures = { 21, 6 }, points = {
             { -5740, 3338, 69 }, { -5634, 5743, 94 }, { -5623, 3599, 82 }, { -4487, 2605, 10 }, { -5451, 4850, 2 }, { -5471, 2451, 46 }, { -5689, 4205, 27 },
             { -1360, 4040, 46 }, { -5789, 3702, 77 },
         } },
-        { id = "a_wend05", heures = { 20, 4 }, points = { { -6337, 4373, 13 } } },
-        { id = "a_wend06", points = { { -5677, 6806, 8 }, { -1891, 7936, 2 }, { -1248, 7026, 27 } } },
-        { id = "a_wend07", apres = CHAPITRE_3, points = { { -361, -78, 2 } } },
-        { id = "a_wend08", apres = CHAPITRE_2, m = { 0x06B37FF4 }, points = { { -5308.6, 1096.4, 58 }, { -5342, 3458, 66 } } },
+        { id = "a_wend05", icone = "fantome", heures = { 20, 4 }, points = { { -6337, 4373, 13 } } },
+        { id = "a_wend06", icone = "rencontre", points = { { -5677, 6806, 8 }, { -1891, 7936, 2 }, { -1248, 7026, 27 } } },
+        { id = "a_wend07", icone = "rencontre", apres = CHAPITRE_3, points = { { -361, -78, 2 } } },
+        { id = "a_wend08", icone = "oeil", apres = CHAPITRE_2, m = { 0x06B37FF4 }, points = { { -5308.6, 1096.4, 58 }, { -5342, 3458, 66 } } },
     },
     rita = {
-        { id = "a_rita01", apres = CHAPITRE_2, m = { 0xD1D619DD, 0x82C3E446, 0x8037DF2A }, points = { { -5368, 3474, 66 } } },
-        { id = "a_rita02", points = { { -1396, 7056, 33 } } },
-        { id = "a_rita03", m = { 0xC66E8B4E }, points = { { -6942.2, 201.2, 13 } } },
-        { id = "a_rita04", apres = CHAPITRE_3, m = { 0xC14E510A }, points = { { -2251, -1675, 5 } } },
-        { id = "a_rita05", apres = CHAPITRE_3, m = { 0xDFDFE85F }, points = { { -50, -1695, 5 } } },
-        { id = "a_rita06", heures = { 20, 6 }, points = { { -2271, 415, 2 }, { -311, 1737, 2 }, { -1390, 769, 5 }, { -535, 1119, 2 } } },
-        { id = "a_rita07", apres = CHAPITRE_3, m = { 0xE6001B17 }, points = { { 1570, -349, 5 } } },
+        { id = "a_rita01", icone = "rencontre", apres = CHAPITRE_2, m = { 0xD1D619DD, 0x82C3E446, 0x8037DF2A }, points = { { -5368, 3474, 66 } } },
+        { id = "a_rita02", icone = "rencontre", points = { { -1396, 7056, 33 } } },
+        { id = "a_rita03", icone = "rencontre", m = { 0xC66E8B4E }, points = { { -6942.2, 201.2, 13 } } },
+        { id = "a_rita04", icone = "rencontre", apres = CHAPITRE_3, m = { 0xC14E510A }, points = { { -2251, -1675, 5 } } },
+        { id = "a_rita05", icone = "rencontre", apres = CHAPITRE_3, m = { 0xDFDFE85F }, points = { { -50, -1695, 5 } } },
+        { id = "a_rita06", icone = "patte", heures = { 20, 6 }, points = { { -2271, 415, 2 }, { -311, 1737, 2 }, { -1390, 769, 5 }, { -535, 1119, 2 } } },
+        { id = "a_rita07", icone = "rencontre", apres = CHAPITRE_3, m = { 0xE6001B17 }, points = { { 1570, -349, 5 } } },
     },
 }
 

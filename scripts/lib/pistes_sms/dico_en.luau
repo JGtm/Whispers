@@ -3179,4 +3179,7 @@ return {
 "Here's an address, if my notes are current.",
 "Allow me to introduce myself: Vicente Arroyo, retired newspaper proofreader. I keep a long reading list (with addresses). Unfortunately, I told these businesses about the mistakes on their signs, and they no longer let me in. Would you go in my place?",
 "Allow me to introduce myself: Vicente Arroyo, retired newspaper proofreader. I keep a long reading list (with addresses). Unfortunately, I told these businesses about the mistakes on their signs, and they no longer let me in.\nWould you go in my place?",
+"Contact pictures",
+"Illustrated",
+"Avatars",
 }

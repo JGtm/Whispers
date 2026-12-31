@@ -10,7 +10,7 @@ Every lead, contact, text and portrait in Whispers was made for this mod, with A
 
 ## What it does
 
-- **Ten contacts, 2,474 leads**, each with a specialty:
+- **Ten contacts, 2,655 leads**, each with a specialty:
 
   | Contact | Knows about |
   |---|---|
@@ -28,7 +28,7 @@ Every lead, contact, text and portrait in Whispers was made for this mod, with A
 - **A search area, not the answer.** The spot is somewhere in the circle, never at its center. Each hint shrinks it. Keep asking and you get the exact place, or close to it.
 - **A real group chat.** Jason is calm and helpful, Lucia teases and swears a little. Switch characters and the conversation continues on the other phone.
 - **Your whole history.** Scroll up in a conversation to read it all again.
-- **Seven themes**, light or dark, and four color sets for the bubbles.
+- **Seven themes**, light or dark, four color sets for the bubbles, and two sets of contact pictures: illustrated portraits or 3D avatars.
 - **A notebook** in the app: your open areas, how far they are, and your finds with each contact.
 - **Finds recognized by the game** for most collectibles. For the others, tell the contact you found it. They won't always believe you.
 - **Rumors.** Rita, Wendell, Dex and Odette text you once in a while about something close by: odd people, strange signals, easy money, shipwrecks. They never say exactly what it is, except for Odette's secret places: the game doesn't keep track of those, so she tells you what to look for. If you're stuck, they give you the exact spot.
@@ -40,25 +40,28 @@ Every lead, contact, text and portrait in Whispers was made for this mod, with A
 
 ![Search areas on the game's map](https://raw.githubusercontent.com/JGtm/Whispers/main/docs/3-map.jpg)
 
-![The contacts on the in-game phone](https://raw.githubusercontent.com/JGtm/Whispers/main/docs/5-contacts.jpg)
+![Contact pictures: illustrated portraits or 3D avatars](https://raw.githubusercontent.com/JGtm/Whispers/main/docs/7-avatars.jpg)
 
 ![The notebook](https://raw.githubusercontent.com/JGtm/Whispers/main/docs/6-notebook.jpg)
 
-*The conversations in the first two images were rendered by the app outside the game. The others are in-game captures.*
+*The app screens in the poster, the conversations and the contact pictures were rendered outside the game. The map and the notebook are in-game captures, from an earlier version.*
 
 ## What you need
 
 - GTA VI on PC, build 1.0.2.1, in story mode
 - [VISE](https://github.com/letilav0/VISE) 1.2.1
-- [phone-kit](https://github.com/dazacode/phone-kit) 0.3.0
+- [phone-kit](https://github.com/dazacode/phone-kit) 0.3.0, with its `plugins` and `scripts` folders copied next to the game's program. Without it, the app doesn't open.
+- The Microsoft Edge WebView2 runtime, for phone-kit. It comes with Windows 11.
 
-These are the versions the mod is tested with.
+Works with Tequila (played with 1.0.0, native engine). Earlier versions of the mod were played on VODKA.
+
+The versions above are the ones the mod is tested with. On Darner, take VISE 1.2.2 or newer: 1.2.1 can stay on a black loading screen there. Darner keeps its real program in a `native` folder, and that's where VISE goes: copy the `scripts` and `plugins` folders of Whispers and phone-kit into `native`, not next to the outer `darner.exe`. Whispers itself hasn't been tested on Darner.
 
 ## Install
 
 1. Close the game.
 2. Make a copy of your saves.
-3. Get the zip from the [releases page](https://github.com/JGtm/Whispers/releases) and open it. Copy its `scripts` folder next to the game's program, where VISE already has its own `scripts` folder.
+3. Get the zip from the [releases page](https://github.com/JGtm/Whispers/releases) and open it. Copy its `scripts` folder next to `tequila.exe` or `vodka.exe`, where VISE already has its own `scripts` folder.
 4. For Jason's and Lucia's photos, open `scripts/phone_kit/apps/pistes/photos`, right-click `get-photos.ps1` and choose **Run with PowerShell**. It reads the two photos from your own copy of the game. If you skip this, the app shows the letters J and L.
 5. If you have phone-kit 0.3.0, open the `phone-kit-fix` folder and copy its `scripts` folder to the same place. Replace the file when asked. It keeps the phone from getting stuck after you put it away.
 6. Start the game. The Host texts you within a minute or so, once things are calm.
@@ -84,7 +87,7 @@ Nothing is written before you answer The Host, or before five minutes without an
 
 - Still being tested in the game: finds that follow the save you load, and the recognition of most kinds of finds, including Dex's and Odette's places.
 - Without the included fix, phone-kit 0.3.0 can leave the phone stuck after you put it away. This has been [reported to its author](https://github.com/dazacode/phone-kit/issues/5).
-- 0.31.0 itself was tested outside the game, not played yet. Earlier versions were played, with a controller and a keyboard.
+- 0.34.1 was played on Tequila only. Earlier versions were played on VODKA, with a controller and a keyboard.
 - The contacts cover a selection, not every collectible in the game.
 - Some leads mention several items in one place. The first one you find closes the lead.
 
@@ -98,11 +101,40 @@ Close the game, then delete `scripts/pistes_sms.luau`, the two `scripts/pistes_s
 - Object, vehicle and weapon data: CompletionistVI by bigFloofster (MIT) and Leonida-Map-Tracker (MIT). The game's names for flamingos were found by [Save Garage](https://github.com/NotHGM/save-garage). Card numbers: gta6-weapons-data, through LootGoblinTracker.
 - Mission counters: gtavimap-native by sizzlins (MIT), [gta6-hash-database](https://github.com/NotHGM/gta6-hash-database) by NotHGM (MIT) and VISE.
 - Jason's and Lucia's photos belong to Rockstar Games. The mod doesn't include them: `get-photos.ps1` reads them from your game.
-- Made for this mod: The Host; Bev Tackett, Tamsin Rahimi, Dana Quiroga, Emmett Frost, Harlan Mensah, Auguste Pell, Idris Haddad, Thuy Landry, Theo Monroe and Vicente Arroyo, with their 2,474 leads; Rita Calloway, Wendell Pike, Dex Malloy and Odette Quill; and Jason's and Lucia's replies. All the portraits, except The Host's logo, are AI-generated.
+- Made for this mod: The Host; Bev Tackett, Tamsin Rahimi, Dana Quiroga, Emmett Frost, Harlan Mensah, Auguste Pell, Idris Haddad, Thuy Landry, Theo Monroe and Vicente Arroyo, with their 2,655 leads; Rita Calloway, Wendell Pike, Dex Malloy and Odette Quill; and Jason's and Lucia's replies. All the portraits and avatars, except The Host's logo, are AI-generated.
 
 This is a fan-made mod, not affiliated with Rockstar Games.
 
 ## Versions
+
+### 0.34.1
+
+- The row of faces under **Contact pictures** showed broken images. It works now.
+
+### 0.34.0
+
+- New setting under **Appearance**: **Contact pictures**. Keep the illustrated portraits, or switch to 3D avatars that look like the ones other contacts use in the game. A row of faces below the setting shows your choice. The alerts on screen follow it too. Illustrated stays the default, and Jason and Lucia keep their photos.
+
+### 0.33.1
+
+- A rumor with several possible places now keeps the name of the area where you finished it. It used to say "Search area". Rumors finished before this version still do.
+- The symbols next to the contacts' names are now flat and follow the app's color theme. The shapes are still the ones on the map.
+
+### 0.33.0
+
+- When you're done with a lead, its search area card now stays in the conversation, with the name of the area and no GPS button. It gets a check mark if you found the item.
+- Every search area now has a symbol that shows what to look for: a bank, a paw, a music note, a diving mask, a T-shirt... No more "?" or "!" shared by several contacts. A contact with several things open shows several symbols.
+- Odette's rooftop secrets now count when you climb up there and stop for a moment. The game sometimes said you couldn't see them, even when you were standing right on top.
+
+### 0.32.1
+
+- The search area stays under its message when you open a conversation. It used to disappear a moment later, along with the GPS button.
+- Idris now says which waters to search in 11 leads that only gave a depth.
+
+### 0.32.0
+
+- **181 more leads**, in English and French: 171 trading cards and 9 luxury watches with Auguste, and 1 meditation spot with Idris. That makes 2,655 leads.
+- The game recognizes 149 of these new cards by itself when you pick them up.
 
 ### 0.31.0
 

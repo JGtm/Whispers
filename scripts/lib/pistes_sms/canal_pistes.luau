@@ -40,7 +40,7 @@ function M.nouveau(o)
     local function pour_la_page(v)
         local messages = {} -- a droite, celui qu'on joue ; a gauche, le contact et l'autre personnage
         for _, m in v.messages do
-            table.insert(messages, { n = m.n, de = m.de, nom = m.nom, moi = m.de == v.auteur, horloge = m.horloge, bulles = m.bulles, zone = m.zone })
+            table.insert(messages, { n = m.n, de = m.de, nom = m.nom, moi = m.de == v.auteur, horloge = m.horloge, bulles = m.bulles, zone = m.zone, finie = m.finie })
         end
         return messages
     end

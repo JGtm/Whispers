@@ -16,6 +16,11 @@ local RANGEMENT = 0.6 -- secondes : le telephone finit de descendre
 local EN_VOITURE = 260 -- le compteur de vitesse occupe le bas de l'ecran
 local FONDS = { contact = { 20, 18, 30, 0.88 }, moi = { 92, 34, 84, 0.9 } }
 
+-- L'image d'un contact, celle que le joueur a choisie dans les reglages (Memoire.PORTRAITS).
+function M.image(id: string, portraits: string): string
+    return "lib/pistes_sms/" .. (if portraits == "avatars" then "avatars" else "portraits") .. "/" .. id .. ".png"
+end
+
 -- Un SMS recu telephone ouvert n'a pas d'encart : le telephone est a la meme place. Il attend ici, et se montre une fois
 -- le telephone range si personne ne l'a lu. Un seul par conversation, le dernier.
 -- montrer(e) ; non_lu(id) -> boolean

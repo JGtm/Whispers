@@ -16,8 +16,8 @@ local COULEURS = {
     cuivre = 0xC7B4FD14, -- joaat("COLOR_ORANGE_DARK")
     blanc = 0x41DD2EAF, -- joaat("COLOR_WHITE")
 }
--- Au centre de la zone, une icone du jeu lui-meme : on lui donne son nom, aucune image n'est copiee. Le flamant est le seul
--- qu'il n'a pas : il est dessine par donnees/icones.py, comme le doublon.
+-- Au centre de la zone, une icone du jeu lui-meme : on lui donne son nom, aucune image n'est copiee. Celles qu'il n'a
+-- pas, ou qu'on n'a pas trouvees, sont dessinees par donnees/icones.py.
 local ICONES = {
     carte = 0xE731E022, -- joaat("blip_ambient_collectible_card")
     meteorite = 0x4A9BC367, -- joaat("blip_ambient_collectible_meteorite")
@@ -34,6 +34,22 @@ local ICONES = {
     coffre = 0xCA2653D0, -- joaat("blip_ambient_safe")
     conteneur = 0xE8F2FEE8, -- joaat("blip_container")
     doublon = "lib/pistes_sms/doublon.png",
+    ancre = "lib/pistes_sms/ancre.png",
+    patte = "lib/pistes_sms/patte.png",
+    echelle = "lib/pistes_sms/echelle.png",
+    note = "lib/pistes_sms/note.png",
+    fantome = "lib/pistes_sms/fantome.png",
+    oeil = "lib/pistes_sms/oeil.png",
+    code = "lib/pistes_sms/code.png",
+    lune = "lib/pistes_sms/lune.png",
+    rampe = "lib/pistes_sms/rampe.png",
+    parachute = "lib/pistes_sms/parachute.png",
+    lotus = "lib/pistes_sms/lotus.png",
+    cible = "lib/pistes_sms/cible.png",
+    poisson = "lib/pistes_sms/poisson.png",
+    masque = "lib/pistes_sms/masque.png",
+    maillot = "lib/pistes_sms/maillot.png",
+    carton = "lib/pistes_sms/carton.png",
     inconnu = 0xDE210AAD, -- joaat("blip_ambient_unknown")
     ici = 0xD1D3320F, -- joaat("blip_attention")
     banque = 0x0C9D9A3A, -- joaat("blip_ambient_location_bank")

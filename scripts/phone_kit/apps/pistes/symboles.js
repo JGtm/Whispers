@@ -1,7 +1,8 @@
 // Les symboles des zones de la carte, a cote du nom d'un contact. Sur la carte, ils viennent du jeu (voir ICONES dans
-// jeu.luau) ; la page ne peut pas les prendre, alors ils sont dessines ici, dans le meme style : blanc, contour noir.
-// Case de 64 x 64. Sans classe : une forme blanche ; t : un trait noir ; n : une forme noire. Le flamant et le doublon
-// sont deja a nous : construire.py copie leurs images.
+// jeu.luau) ; la page ne peut pas les prendre, alors les memes formes sont dessinees ici, a plat, sans contour.
+// Case de 64 x 64. Sans classe : une forme pleine ; t : un trait en creux ; n : une forme en creux. Ceux de
+// IMAGES sont deja a nous : construire.py tire leur forme des images de la carte.
+const IMAGES = ['flamant', 'doublon', 'ancre', 'patte', 'echelle', 'note', 'fantome', 'oeil', 'code', 'lune', 'rampe', 'parachute', 'lotus', 'cible', 'poisson', 'masque', 'maillot', 'carton'];
 const FORMES = {
   carte: '<rect x="8" y="17" width="26" height="36" rx="4" transform="rotate(-14 21 35)"/><rect x="28" y="10" width="26" height="36" rx="4" transform="rotate(12 41 28)"/>',
   montre: '<path d="M22 6h20l2 12H20zM20 46h24l-2 12H22z"/><circle cx="32" cy="32" r="18"/><path class="t" d="M32 21v11l7 6"/>',
@@ -25,10 +26,18 @@ const FORMES = {
   epave: '<path fill-rule="evenodd" d="M24 17a17 17 0 1 0 .1 0zm0 8a9 9 0 1 1-.1 0z"/><path d="M34 44l6-6 17 15-6 7z"/><circle cx="44" cy="22" r="7"/><circle cx="55" cy="9" r="5"/>',
 };
 
-// Dans un rond de la couleur de la zone. Un symbole inconnu devient le "?".
-function symbole(nom, couleur) {
+// D'une seule couleur, celle du theme (voir .symbole dans pistes.css) : la forme sert de pochoir. Un symbole inconnu devient
+// le "?". Le numero : deux pochoirs d'une page ne doivent pas porter le meme nom.
+let pochoirs = 0;
+function symbole(nom) {
   const e = document.createElement('span');
-  e.className = `symbole ${couleur}`;
-  e.innerHTML = ['flamant', 'doublon'].includes(nom) ? `<img src="symboles/${nom}.png">` : `<svg viewBox="-3 -3 70 70">${FORMES[nom] || FORMES.inconnu}</svg>`;
+  e.className = 'symbole';
+  if (IMAGES.includes(nom)) {
+    e.className += ' image';
+    e.style.setProperty('--forme', `url(symboles/${nom}.png)`);
+    return e;
+  }
+  const id = `pochoir${++pochoirs}`;
+  e.innerHTML = `<svg viewBox="0 0 64 64"><mask id="${id}">${FORMES[nom] || FORMES.inconnu}</mask><rect width="64" height="64" mask="url(#${id})"/></svg>`;
   return e;
 }

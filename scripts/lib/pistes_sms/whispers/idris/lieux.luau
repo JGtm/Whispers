@@ -131,4 +131,5 @@ return {
     { id = "s_22b27f", sujet = "meditation", s = "Kelly County", z = { { x = -3862.7, y = 1740.7, r = 204.1, z = 2 } }, l = { x = -3807.0, y = 1637.0, z = 2, r = 15 } },
     { id = "s_9865da", sujet = "meditation", s = "Port Gellhorn", z = { { x = -5133.3, y = 5180.0, r = 206.6, z = 74 } }, l = { x = -5159.0, y = 5107.0, z = 63, r = 15 } },
     { id = "s_37c14b", sujet = "meditation", s = "Kelly County", z = { { x = -8749.0, y = 1068.6, r = 164.1, z = 0 } }, l = { x = -8707.0, y = 1087.0, z = 2, r = 15 } },
+    { id = "s_031741", sujet = "meditation", s = "Mount Kalaga", z = { { x = -3531.4, y = 6385.6, r = 194.4, z = 381 } }, l = { x = -3401.0, y = 6330.0, z = 395, r = 15 } },
 }

@@ -45,7 +45,7 @@ local function demarrer()
     canal = Canal.nouveau({
         annoncer = function(conversation, message)
             attente.recevoir(conversation.id, { nom = message.nom, texte = message.texte,
-                portrait = "lib/pistes_sms/portraits/" .. conversation.participants[1].id .. ".png" }, jeu.telephone_ouvert())
+                portrait = Encart.image(conversation.participants[1].id, coeur.etat.reglages.portraits) }, jeu.telephone_ouvert())
         end,
         montrer_envoi = function(personnage, texte)
             if not jeu.telephone_ouvert() then

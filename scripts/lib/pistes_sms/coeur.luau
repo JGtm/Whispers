@@ -79,7 +79,8 @@ local EN_VUE, APPROCHE, IMMOBILE = 30, 60, 3 -- metres : assez pres pour disting
 -- deplacement entre deux regards d'un joueur arrete
 local PORTEE, LANCEE = 500, 60 -- metres : une rumeur nait a cette distance ; une mission lancee si pres compte
 local LANCEE_SUIVIE = 120 -- idem, pour une rumeur de nuit que le joueur est en train de suivre
-local ICONES_THEMES = { banque = "banque", bijoux = "bijoux", preteur = "preteur", gang = "gang", epave = "epave" } -- voir jeu.luau
+local ICONES_THEMES = { banque = "banque", bijoux = "bijoux", preteur = "preteur", gang = "gang", epave = "epave", mer = "ancre", bete = "patte",
+    hauteur = "echelle", musique = "note", peur = "fantome", etrange = "oeil" } -- voir jeu.luau
 local ZONES_ASTUCE = { [0] = 600, 300, 75 } -- rayon avec la rumeur, puis apres "plus de precision", une fois et deux ; un lieu secret passe tout de suite
 -- au second : son indice dit deja quoi chercher. "Je bloque" donne ensuite l'endroit exact
 local PLONGE = -3 -- altitude : en dessous, le joueur a la tete sous l'eau
@@ -87,6 +88,7 @@ local RAMASSE = 80 -- metres : un compteur qui monte si pres d'un lieu parle de 
 local PRES_VEHICULE, PRES_FOUILLE, PRES_BATIMENT = 60, 15, 40 -- metres : meme idee, pour un vehicule pris ou une boite videe
 local PRES_ARMES = 150 -- metres : au-dela, inutile de compter les armes
 local AU_REVOIR = 3 -- un contact salue une fois sur trois apres une trouvaille
+local PERCHE = 4 -- metres au-dessus du sol : le joueur est monte sur quelque chose
 local LOT = 3 -- pistes envoyees d'un coup quand le joueur demande tout
 local CHOISIES = 12 -- une piste demandee est tiree parmi les plus proches du joueur
 local VOISINES = 40 -- idem, quand il faut ecarter celles que le brouillard de la carte cache encore
@@ -751,7 +753,7 @@ end
 -- dernier message du contact, la ou le joueur lit.
 function Coeur:piste_portee(m, genre: string)
     if not self:est_astuce(genre) then
-        return if m.p then self:active_de(m.p) else nil
+        return if m.p and self:dernier_envoi(m, genre) then self:active_de(m.p) else nil
     end
     local a, messages = self:active(genre), self.etat.conversations[genre] or {}
     for i = if a then #messages else 0, 1, -1 do
@@ -762,18 +764,59 @@ function Coeur:piste_portee(m, genre: string)
     return nil
 end
 
+-- Un indice ecarte peut etre propose de nouveau : seul son dernier envoi porte la carte.
+function Coeur:dernier_envoi(m, genre: string): boolean
+    local messages = self.etat.conversations[genre] or {}
+    for i = #messages, 1, -1 do
+        if messages[i].p == m.p then
+            return messages[i] == m
+        end
+    end
+    return true -- un ancien message, relu dans l'historique
+end
+
 function Coeur:vue_message(m, genre: string)
     local vue = self.vus[m]
     if not vue or vue.langue ~= self:langue() or vue.canal ~= self.canal or vue.lecteur ~= self:lecteur() then
         vue = self:composer(m, genre)
         self.vus[m] = vue
     end
-    local a = self:piste_portee(m, genre)
+    local a, sienne = self:piste_portee(m, genre), if m.p then self:active_de(m.p) else nil
     if a and not a.f and self.monde.guider and #self:cercles(a) > 0 then
         vue = table.clone(vue)
         vue.zone = { code = a.p, titre = self:titre_zone(a), gps = self.gps == a.p }
+    elseif m.p and self.monde.guider and self.par_code[m.p] and (not sienne or sienne.f) and self:dernier_envoi(m, genre) then
+        vue = table.clone(vue)
+        vue.finie = self:zone_finie(m.p)
     end
     return vue
+end
+
+local function plusieurs_quartiers(noms: { string }): boolean
+    for _, nom in noms do
+        if nom ~= noms[1] then
+            return true
+        end
+    end
+    return false
+end
+
+-- La carte d'une zone fermee reste sous son indice, sans GPS : le nom du quartier, et si la chose a ete trouvee.
+-- Une rumeur a plusieurs endroits dit celui ou elle s'est fermee. Fermee avant la 0.33.1, on ne le sait plus : "zone de
+-- recherche", sauf si tous ses endroits sont dans le meme quartier.
+function Coeur:zone_finie(code: string)
+    local a, noms, quartier = self:active_de(code), SECTEURS[code], nil
+    if a then
+        quartier = self:secteur(a)
+    elseif noms then
+        quartier = noms[Memoire.endroit(self.etat, code)]
+        if not quartier and not plusieurs_quartiers(noms) then
+            quartier = noms[1]
+        end
+    else
+        quartier = self.par_code[code].s
+    end
+    return { titre = quartier or self.phrases(self:langue()).interface.zone, trouvee = a ~= nil or self.etat.trouvees[code] == true }
 end
 
 function Coeur:composer(m, genre: string)
@@ -901,7 +944,7 @@ function Coeur:vue_reglages()
             continue
         end
         local c, contact = self:contact(genre)
-        table.insert(contacts, { id = genre, nom = c.nom, type = contact.type, coupe = r.coupes[genre] == true })
+        table.insert(contacts, { id = genre, contact = c.id, nom = c.nom, type = contact.type, coupe = r.coupes[genre] == true })
     end
     table.sort(contacts, function(a, b)
         return a.nom < b.nom
@@ -911,9 +954,9 @@ function Coeur:vue_reglages()
         credits = if self.credits then self.credits(self:langue()) else {},
         frequences = { "souvent", "normal", "rare", "pause" }, astuces = { "jamais", "rare", "normal" },
         zones = { "grande", "moyenne", "petite" }, cartes = { "alentours", "decouvertes", "partout" },
-        themes = Memoire.THEMES, bulles = Memoire.BULLES, auteur = self:auteur(),
+        themes = Memoire.THEMES, bulles = Memoire.BULLES, portraits = Memoire.PORTRAITS, auteur = self:auteur(),
         valeurs = { frequence = r.frequence, astuces = r.astuces, max_actives = r.max_actives, zones = r.zones, carte = r.carte,
-            theme = r.theme, bulles = r.bulles,
+            theme = r.theme, bulles = r.bulles, portraits = r.portraits,
             langue = r.langue, geste = r.geste, tous = r.tous,
             suivi = if self.suivi then r.suivi else nil },
     }
@@ -1067,19 +1110,19 @@ function Coeur:cercles(a)
     return p.z
 end
 
--- L'icone au centre de la zone. Celle d'une rumeur en dirait trop : elle attend que le joueur demande l'endroit exact.
+-- L'icone au centre de la zone : ce qu'il y a a chercher. Une rumeur montre son theme, que son texte laisse deja deviner,
+-- jamais la chose elle-meme.
 function Coeur:icone(a): string?
+    local p = self.par_code[a.p]
     if not self:est_astuce(a.g) then
-        return self:regle_de(self.par_code[a.p], a.g).icone
-    elseif palier_astuce(a) <= #ZONES_ASTUCE then
-        return "inconnu"
+        return self:regle_de(p, a.g).icone
     end
-    return ICONES_THEMES[self.par_code[a.p].theme] or "ici" -- mission ou lieu secret : rien de plus precis
+    return p.icone or (if p.sous_l_eau then "masque" else ICONES_THEMES[p.theme]) or "ici"
 end
 
--- Le symbole d'une zone, pour l'appli : l'icone et la couleur que la carte lui donne.
-function Coeur:symbole(a)
-    return { nom = self:icone(a) or "inconnu", couleur = self.genres[a.g].couleur or "violet" }
+-- Le symbole d'une zone, pour l'appli : le nom de l'icone que la carte lui donne.
+function Coeur:symbole(a): string
+    return self:icone(a) or "inconnu"
 end
 
 -- Ceux des zones ouvertes d'un contact, chacun une fois.
@@ -1087,8 +1130,8 @@ function Coeur:symboles(genre: string)
     local t, vus = {}, {}
     for _, a in self:ouvertes(genre) do
         local s = self:symbole(a)
-        if #self:cercles(a) > 0 and not vus[s.nom] then
-            vus[s.nom] = true
+        if #self:cercles(a) > 0 and not vus[s] then
+            vus[s] = true
             table.insert(t, s)
         end
     end
@@ -1831,7 +1874,9 @@ function Coeur:sous_les_yeux(p, x: number, y: number, z: number?): (boolean, boo
             self.monde.visible()
         end
     end
-    if vu == nil then
+    -- Sur un toit, a la hauteur inconnue, on regarde parfois sous la chose : y etre monte et s'arreter suffit.
+    local perche = p.theme == "hauteur" and z ~= nil and z >= (lieu[3] or 0) + PERCHE
+    if vu == nil or (perche and not vu) then
         return d <= SUR_PLACE and not a_bord, true
     end
     return vu and d <= EN_VUE and not a_bord, false
@@ -2199,6 +2244,9 @@ function Coeur:oublier(a)
     local i = table.find(self.etat.actives, a)
     if i then
         table.remove(self.etat.actives, i)
+    end
+    if SECTEURS[a.p] and plusieurs_quartiers(SECTEURS[a.p]) then
+        Memoire.noter_endroit(self.etat, a.p, a.i or 1) -- pour la carte qui reste, voir zone_finie
     end
     self.propositions[a.p], self.arrets[a.p], self.recherches[a.p], self.montres[a.p] = nil, nil, nil, nil
     self.stocks[a.g], self.stocks[self.par_code[a.p].genre] = nil, nil -- elle a pu changer de contact

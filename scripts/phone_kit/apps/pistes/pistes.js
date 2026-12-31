@@ -25,15 +25,16 @@ function icone(trace) {
 }
 const RETOUR = '<path d="M15 5l-7 7 7 7"/>';
 const ENVOYER = '<circle cx="12" cy="12" r="11" fill="currentColor" stroke="none"/><path d="M9.500 7.500l7 4.500-7 4.500z" fill="#fff" stroke="none"/>';
+const COCHE = '<path d="M4.5 12.5l5 5 10-11"/>';
 const LIEU = '<path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>';
 const CARNET = '<path d="M6 3h11a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6z"/><path d="M6 3v18M10 8h5M10 12h5"/>';
 const REGLAGES = '<path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/>';
 
-// Les couleurs choisies. Gardees aussi par la page : elle s'ouvre avec, sans attendre la reponse du mod.
-function habiller(theme, bulles) {
-  Object.assign(document.documentElement.dataset, { theme, bulles });
+// Les couleurs et les visages choisis. Gardes aussi par la page : elle s'ouvre avec, sans attendre la reponse du mod.
+function habiller({ theme, bulles, portraits }) {
+  Object.assign(document.documentElement.dataset, { theme, bulles, portraits });
 }
-try { habiller(...localStorage.getItem('couleurs').split(' ')); } catch { /* premiere ouverture : celles de pistes.css */ }
+try { habiller(JSON.parse(localStorage.getItem('apparence'))); } catch { /* premiere ouverture : celles de pistes.css */ }
 
 // Une couleur stable par contact, tiree de son identifiant.
 function teinte(id) {
@@ -50,14 +51,15 @@ function portrait(id, petit) {
   if (sansPhoto.has(id)) return initiale();
   const e = creer('img', classe), duJeu = GROUPE.includes(id);
   if (duJeu) e.addEventListener('error', () => { sansPhoto.add(id); e.replaceWith(initiale()); });
-  e.src = `portraits/${id}.${duJeu ? 'png' : 'webp'}`;
+  const dossier = !duJeu && document.documentElement.dataset.portraits === 'avatars' ? 'avatars' : 'portraits';
+  e.src = `${dossier}/${id}.${duJeu ? 'png' : 'webp'}`;
   return e;
 }
 
 // Le nom d'un contact, puis les symboles de ses zones ouvertes : les memes que sur la carte.
 function nomme(nom, symboles) {
   const s = tableau(symboles);
-  return creer('b', '', nom, s.length ? creer('span', 'symboles', ...s.map((x) => symbole(x.nom, x.couleur))) : null);
+  return creer('b', '', nom, s.length ? creer('span', 'symboles', ...s.map(symbole)) : null);
 }
 
 function bouton(classe, cle, action, ...enfants) {
@@ -101,6 +103,11 @@ function zone(z) {
     icone(LIEU), creer('span', '', creer('b', '', z.titre), creer('small', '', z.gps ? t.gps_pose : t.gps)));
 }
 
+// La meme carte une fois l'indice termine : le quartier, coche si la chose a ete trouvee. Plus rien a choisir.
+function zoneFinie(z) {
+  return creer('div', 'zone finie', icone(z.trouvee ? COCHE : LIEU), creer('span', '', creer('b', '', z.titre)));
+}
+
 // La conversation a l'ecran, message par message, par adresse (n). Le mod n'envoie que les derniers ; ceux d'avant
 // arrivent par paquets quand on remonte, et restent la tant qu'on ne quitte pas la conversation.
 let fil = null;
@@ -110,7 +117,8 @@ function rassembler(c) {
   const cle = `${c.id}|${c.epoque}`;
   if (!fil || fil.cle !== cle) fil = { cle, id: c.id, par: new Map(), debut: c.debut, demande: false };
   fil.c = c;
-  fil.par.forEach((m) => { m.zone = null; }); // une zone ouverte est toujours parmi les derniers
+  // Une zone ouverte est toujours parmi les derniers. Copier : `recus` contient deja ces memes messages quand les anciens arrivent.
+  fil.par.forEach((m, n) => fil.par.set(n, { ...m, zone: null }));
   recus.forEach((m) => fil.par.set(m.n, m));
   if (fil.debut) fil.debut = Math.min(fil.debut, c.debut);
   return [...fil.par.values()].sort((a, b) => a.n - b.n);
@@ -140,7 +148,7 @@ function conversation(c) {
     const suite = i > 0 && messages[i - 1].de === m.de;
     const qui = suite ? null : creer('div', 'qui', m.nom, m.horloge ? creer('time', '', m.horloge) : null);
     const e = creer('div', `message ${m.moi ? 'moi ' : ''}${m.de}`, m.moi ? null : portrait(m.de, true),
-      creer('div', '', qui, ...tableau(m.bulles).map((b) => creer('div', 'bulle', insecable(b))), m.zone ? zone(m.zone) : null));
+      creer('div', '', qui, ...tableau(m.bulles).map((b) => creer('div', 'bulle', insecable(b))), m.zone ? zone(m.zone) : m.finie ? zoneFinie(m.finie) : null));
     if (m.zone) zones.push(`g:${m.zone.code}`);
     if (!GROUPE.includes(m.de)) e.style.setProperty('--teinte', teinte(m.de));
     bulles.push(e);
@@ -194,7 +202,7 @@ function carnet(c) {
     creer('div', 'resume', portrait('host'), creer('div', '', creer('b', '', t.carnet_trouvees.replace('{n}', c.trouvees)),
       creer('small', '', t.carnet_bilan.replace('{z}', zones.length).replace('{r}', c.elucidees)))),
     ...bloc(t.carnet_zones, zones.map((z) => bouton(z.gps ? 'rangee suivie' : 'rangee', `z:${z.code}`, () => demander('pistes.gps', z.code, !z.gps),
-      portrait(z.contact), creer('span', '', z.nom, creer('span', 'symboles', symbole(z.symbole.nom, z.symbole.couleur)), creer('small', '', z.gps ? t.gps_pose : z.lieu || '')),
+      portrait(z.contact), creer('span', '', z.nom, creer('span', 'symboles', symbole(z.symbole)), creer('small', '', z.gps ? t.gps_pose : z.lieu || '')),
       creer('span', 'loin', z.gps ? icone(LIEU) : null, creer('b', '', z.distance || ''), creer('small', '', z.precision)))), t.carnet_gps),
     ...bloc(t.carnet_contacts, contacts.map((l) => {
       const barre = creer('i', `barre ${l.couleur}`, creer('i', ''));
@@ -222,7 +230,8 @@ function reglages() {
     s.dataset.cle = `s:${nom}`;
     s.addEventListener('change', () => {
       v[nom] = typeof v[nom] === 'number' ? Number(s.value) : s.value;
-      habiller(v.theme, v.bulles); // sans attendre le mod
+      habiller(v); // sans attendre le mod
+      montrerVisages();
       demander('pistes.regler', nom, v[nom]);
     });
     return creer('label', 'rangee', creer('span', '', t[nom]), s);
@@ -239,6 +248,9 @@ function reglages() {
   const exemple = (id) => creer('div', `message ${id === r.auteur ? 'moi ' : ''}${id}`, id === r.auteur ? null : portrait(id, true),
     creer('div', 'bulle', insecable(t[`apercu_${id}`])));
   const apercu = creer('div', 'apercu', ...['host', ...GROUPE.filter((id) => id !== r.auteur), r.auteur].map(exemple));
+  const visages = creer('div', 'visages');
+  const montrerVisages = () => visages.replaceChildren(...r.contacts.filter((c) => c.id !== 'host').slice(0, 6).map((c) => portrait(c.contact)));
+  montrerVisages();
   const credit = creer('div', 'credit', ...r.credits.flatMap((c) => [creer('strong', '', c.titre), ...c.textes.map((x) => creer('p', '', x))]), creer('p', '', `Version ${r.version}`));
   credit.dataset.cle = 'credit';
   credit.dataset.focus = '';
@@ -246,7 +258,8 @@ function reglages() {
     creer('div', 'titre', t.apparence),
     creer('div', 'bloc',
       choisir('theme', r.themes.map((x) => [x, t[`theme_${x}`]])),
-      choisir('bulles', r.bulles.map((x) => [x, t[`bulles_${x}`]])), apercu),
+      choisir('bulles', r.bulles.map((x) => [x, t[`bulles_${x}`]])), apercu,
+      choisir('portraits', r.portraits.map((x) => [x, t[`portraits_${x}`]])), visages),
     creer('div', 'titre', t.pistes),
     creer('div', 'bloc',
       choisir('frequence', r.frequences.map((f) => [f, t[`frequence_${f}`]])),
@@ -290,9 +303,9 @@ async function dessiner() {
     if (n !== numero) return; // un dessin plus recent est en route
     etat = e;
     document.documentElement.lang = e.reglages.langue;
-    const { theme, bulles } = e.reglages.valeurs;
-    habiller(theme, bulles);
-    try { localStorage.setItem('couleurs', `${theme} ${bulles}`); } catch { /* la page attendra le mod */ }
+    const { theme, bulles, portraits } = e.reglages.valeurs;
+    habiller({ theme, bulles, portraits });
+    try { localStorage.setItem('apparence', JSON.stringify({ theme, bulles, portraits })); } catch { /* la page attendra le mod */ }
     if (vue.nom === 'reglages') reglages();
     else if (vue.nom === 'carnet') carnet(c);
     else if (c) {

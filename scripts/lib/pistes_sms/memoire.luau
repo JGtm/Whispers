@@ -10,6 +10,7 @@ M.VERSION = 1
 M.MESSAGES = 20
 M.COURT = 8 -- par conversation, dans le fichier seulement, si les 64 Kio de VISE ne suffisent plus
 M.CODE = 6
+M.ENDROITS = 40 -- rumeurs fermees dont on retient l'endroit, toutes parties confondues
 
 -- Delai entre deux pistes, en secondes de jeu.
 M.FREQUENCES = { souvent = { 8 * 60, 15 * 60 }, normal = { 20 * 60, 40 * 60 }, rare = { 40 * 60, 70 * 60 } }
@@ -17,6 +18,7 @@ M.FREQUENCES = { souvent = { 8 * 60, 15 * 60 }, normal = { 20 * 60, 40 * 60 }, r
 M.ASTUCES = { rare = { 3 * 3600, 4 * 3600 }, normal = { 1.5 * 3600, 2.5 * 3600 } }
 M.THEMES = { "whispers", "ocean", "crepuscule", "everglades", "neon", "noir", "clair" } -- couleurs : themes.css de l'appli
 M.BULLES = { "classiques", "assorties", "sobres", "contrastees" } -- celles de Jason et de Lucia
+M.PORTRAITS = { "illustres", "avatars" } -- visages des contacts : un dossier d'images chacun, voir construire.py
 local CHOIX = {
     astuces = { "jamais", "rare", "normal" },
     bulles = M.BULLES,
@@ -24,12 +26,13 @@ local CHOIX = {
     frequence = { "souvent", "normal", "rare", "pause" },
     langue = { "auto", "fr", "en", "es" },
     messagerie = { "auto", "pistes", "messages" },
+    portraits = M.PORTRAITS,
     theme = M.THEMES,
     zones = { "grande", "moyenne", "petite" },
 }
 
 function M.reglages()
-    return { frequence = "normal", astuces = "rare", max_actives = 2, zones = "grande", carte = "alentours", theme = "whispers", bulles = "classiques", langue = "auto", messagerie = "auto", geste = true, tous = false, suivi = true, coupes = {} }
+    return { frequence = "normal", astuces = "rare", max_actives = 2, zones = "grande", carte = "alentours", theme = "whispers", bulles = "classiques", portraits = "illustres", langue = "auto", messagerie = "auto", geste = true, tous = false, suivi = true, coupes = {} }
 end
 
 -- Applique un reglage s'il est valable. `coupes` se regle contact par contact : "coupe:cards".
@@ -63,7 +66,7 @@ end
 local function neuf()
     return {
         v = M.VERSION, trouvees = {}, attente = nil, actives = {}, dernier = nil,
-        tour = {}, recentes = {}, conversations = {}, non_lus = {}, bilans = {}, mains = "", reglages = M.reglages(),
+        tour = {}, recentes = {}, conversations = {}, non_lus = {}, bilans = {}, mains = "", endroits = "", reglages = M.reglages(),
     }
 end
 
@@ -137,6 +140,7 @@ function M.lire(lire: (string) -> any, contacts)
     end
     -- Pistes dites trouvees a la main, dans l'ordre, chez les contacts dont le jeu tient le compte. Voir Coeur:controler.
     e.mains = if type(brut.mains) == "string" and #brut.mains % M.CODE == 0 then brut.mains else ""
+    e.endroits = if type(brut.endroits) == "string" then brut.endroits else ""
     for quoi, liste in table_ou(brut.recentes, {}) do
         if type(quoi) == "string" then
             e.recentes[quoi] = {}
@@ -176,6 +180,29 @@ function M.lire(lire: (string) -> any, contacts)
         end
     end
     return e
+end
+
+-- Ou s'est fermee une rumeur a plusieurs endroits. Un seul texte, "partie:code:rang;" du plus ancien au plus recent : deux
+-- parties menees en parallele ne se melangent pas.
+function M.endroit(e, code: string): number?
+    local debut = `{e.partie or 0}:{code}:`
+    for note in string.gmatch(e.endroits, "[^;]+") do
+        if string.sub(note, 1, #debut) == debut then
+            return tonumber(string.sub(note, #debut + 1))
+        end
+    end
+    return nil
+end
+
+function M.noter_endroit(e, code: string, rang: number)
+    local debut, notes = `{e.partie or 0}:{code}:`, {}
+    for note in string.gmatch(e.endroits, "[^;]+") do
+        if string.sub(note, 1, #debut) ~= debut then
+            table.insert(notes, note)
+        end
+    end
+    table.insert(notes, debut .. rang)
+    e.endroits = table.concat(notes, ";", math.max(1, #notes - M.ENDROITS + 1)) .. ";"
 end
 
 function M.ecrire(e)
