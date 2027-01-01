@@ -90,7 +90,7 @@ local MODE = 9 -- la sortie de telephone employee par le jeu pour ses reponses a
 local REGARD, PRET, CARTE = 0.5, 5, 5 -- secondes
 local CALME_SMS, CALME_GESTE = 10, 3 -- secondes sans combat ni poursuite
 local GESTE, ECRITURE = 3, 1.5 -- le jeu garde le telephone 3 s ; le message part au milieu
-local RETRAITS = 60 -- essais de retrait d'un cercle avant d'abandonner
+local RETRAITS = 60 -- essais de retrait d'un cercle avant de le noter
 
 -- o : journal(texte) ; armes = { armes, versions }, numeros a compter ; vise (remplace par les tests)
 function M.nouveau(o)
@@ -270,17 +270,19 @@ function M.nouveau(o)
 
     -- ------------------------------------------------------------ cercles
 
-    local function bien_place(c)
+    -- Ou en est un repere : "la", "parti", ou nil si le jeu ne repond pas. On regarde sa place, lisible partout.
+    -- DOES_BLIP_EXIST et REMOVE_BLIP ne valent que sous le script du jeu qui a cree le repere, et VISE nous appelle sous
+    -- plusieurs : s'y fier laissait des zones sur la carte jusqu'au redemarrage (retour d'un joueur, 01/01/2027).
+    local function etat(c): string?
         local x, y = natif("MAP::GET_BLIP_COORDS", "i32->v3", c.id)
-        return type(x) == "number" and type(y) == "number" and math.abs(x - c.x) < 5 and math.abs(y - c.y) < 5
-    end
-
-    local function existe(c): boolean
-        if natif("MAP::DOES_BLIP_EXIST", "i32->b", c.id) == false then
-            return false
+        local lue = type(x) == "number" and type(y) == "number"
+        if lue and math.abs(x - c.x) < 5 and math.abs(y - c.y) < 5 then
+            c.verifiable = true
+            return "la"
+        elseif c.verifiable then -- ailleurs : le numero a ete repris par un autre repere apres un chargement de partie
+            return if lue then "parti" else nil
         end
-        -- Le numero peut avoir ete repris par un autre repere apres un chargement de partie.
-        return not c.verifiable or bien_place(c)
+        return if natif("MAP::DOES_BLIP_EXIST", "i32->b", c.id) == false then "parti" else "la"
     end
 
     local function decrocher(code)
@@ -344,8 +346,13 @@ function M.nouveau(o)
                 if COULEURS[couleurs[code]] then -- refusee, la zone reste violette
                     natif("MAP::_BLIP_OVERRIDE_COLOUR", "i32,b,u32->b", id, true, COULEURS[couleurs[code]])
                 end
+                for i = #a_retirer, 1, -1 do -- le jeu redonne ce numero : l'ancien repere n'est plus la
+                    if a_retirer[i].id == id then
+                        table.remove(a_retirer, i)
+                    end
+                end
                 local c = { id = id, x = z.x, y = z.y }
-                c.verifiable = bien_place(c)
+                etat(c)
                 table.insert(poses[code], c)
             else
                 noter("cercle", "le jeu refuse un cercle")
@@ -353,18 +360,24 @@ function M.nouveau(o)
         end
     end
 
+    -- Un repere reste en attente tant qu'il est la : il part quand VISE nous rappelle sous le script qui l'a cree.
     local function retirer_en_attente()
         for i = #a_retirer, 1, -1 do
             local c = a_retirer[i]
-            if existe(c) and c.essais < RETRAITS then
+            local ou = etat(c)
+            local fini = ou == "parti"
+            if ou == "la" then
                 c.essais += 1
                 local b = buffer.create(4)
                 buffer.writei32(b, 0, c.id)
                 natif("MAP::REMOVE_BLIP", "buf->", b)
-            else
-                if c.essais >= RETRAITS then
-                    noter("retrait", "un cercle n'a pas pu etre retire")
+                fini = buffer.readi32(b, 0) == 0 -- le jeu efface le numero quand il a retire le repere
+                if c.essais == RETRAITS and not fini then
+                    noter("retrait", "un cercle tarde a partir, on continue")
+                    fini = not c.verifiable -- rien ne dit que c'est encore le notre
                 end
+            end
+            if fini then
                 table.remove(a_retirer, i)
             end
         end
@@ -375,7 +388,7 @@ function M.nouveau(o)
         for code in voulus do
             local intact = poses[code] ~= nil
             for _, c in poses[code] or {} do
-                intact = intact and existe(c)
+                intact = intact and etat(c) ~= "parti"
             end
             if not intact then
                 dessiner(code)

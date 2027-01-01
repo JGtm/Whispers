@@ -53,7 +53,7 @@ Every lead, contact, text and portrait in Whispers was made for this mod, with A
 - [phone-kit](https://github.com/dazacode/phone-kit) 0.3.0, with its `plugins` and `scripts` folders copied next to the game's program. Without it, the app doesn't open.
 - The Microsoft Edge WebView2 runtime, for phone-kit. It comes with Windows 11.
 
-Works with Tequila (played with 1.0.0, native engine). Earlier versions of the mod were played on VODKA.
+Works with Tequila (played with 1.1.0, native engine). Earlier versions of the mod were played on VODKA.
 
 The versions above are the ones the mod is tested with. On Darner, take VISE 1.2.2 or newer: 1.2.1 can stay on a black loading screen there. Darner keeps its real program in a `native` folder, and that's where VISE goes: copy the `scripts` and `plugins` folders of Whispers and phone-kit into `native`, not next to the outer `darner.exe`. **Known problem on Darner:** the app opens, but after a few presses its screen goes black or stays on an old page. It can't be fixed from Whispers alone, so it's [reported to VISE](https://github.com/letilav0/VISE/issues/759).
 
@@ -87,7 +87,7 @@ Nothing is written before you answer The Host, or before five minutes without an
 
 - Still being tested in the game: finds that follow the save you load, and the recognition of most kinds of finds, including Dex's and Odette's places.
 - Without the included fix, phone-kit 0.3.0 can leave the phone stuck after you put it away. This has been [reported to its author](https://github.com/dazacode/phone-kit/issues/5). The app's colors also look washed out on Tequila; the correction has been [sent to the author](https://github.com/dazacode/phone-kit/pull/9).
-- 0.34.2 was played on Tequila only. Earlier versions were played on VODKA, with a controller and a keyboard.
+- The latest versions were played on Tequila only. Earlier ones were played on VODKA, with a controller and a keyboard.
 - The contacts cover a selection, not every collectible in the game.
 - Some leads mention several items in one place. The first one you find closes the lead.
 
@@ -106,6 +106,14 @@ Close the game, then delete `scripts/pistes_sms.luau`, the two `scripts/pistes_s
 This is a fan-made mod, not affiliated with Rockstar Games.
 
 ## Versions
+
+### 0.34.4
+
+- The 3D avatars no longer all face the same way: seven of them now look to the left.
+
+### 0.34.3
+
+- A search area could stay on the map after you finished it or asked for a smaller one, until you restarted the game. It now goes away by itself.
 
 ### 0.34.2
 
