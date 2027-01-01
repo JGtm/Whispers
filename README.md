@@ -55,7 +55,7 @@ Every lead, contact, text and portrait in Whispers was made for this mod, with A
 
 Works with Tequila (played with 1.0.0, native engine). Earlier versions of the mod were played on VODKA.
 
-The versions above are the ones the mod is tested with. On Darner, take VISE 1.2.2 or newer: 1.2.1 can stay on a black loading screen there. Darner keeps its real program in a `native` folder, and that's where VISE goes: copy the `scripts` and `plugins` folders of Whispers and phone-kit into `native`, not next to the outer `darner.exe`. Whispers itself hasn't been tested on Darner.
+The versions above are the ones the mod is tested with. On Darner, take VISE 1.2.2 or newer: 1.2.1 can stay on a black loading screen there. Darner keeps its real program in a `native` folder, and that's where VISE goes: copy the `scripts` and `plugins` folders of Whispers and phone-kit into `native`, not next to the outer `darner.exe`. **Known problem on Darner:** the app opens, but after a few presses its screen goes black or stays on an old page. It can't be fixed from Whispers alone, so it's [reported to VISE](https://github.com/letilav0/VISE/issues/759).
 
 ## Install
 
